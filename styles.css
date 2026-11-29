@@ -129,6 +129,9 @@ button {
     padding-inline: 1.5rem;
     background-color: #f7f4e9;
     color: #1f3d2b;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid #D5DACA;
 }
 
 .nav_logo img {
