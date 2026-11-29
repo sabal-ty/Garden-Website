@@ -1,212 +1,212 @@
-/* Playfair Display Variable Fonts */
+/* Import variable fonts from local fonts folder */
 @font-face {
-    font-family: 'Playfair Display';
-    src: url('fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf') format('woff2');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Inter';
+  src: url('fonts/Inter/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Playfair Display';
-    src: url('fonts/Playfair_Display/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('woff2');
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
-}
-
-/* Inter Variable Fonts */
-@font-face {
-    font-family: 'Inter';
-    src: url('fonts/Inter/Inter-VariableFont_opsz,wght.ttf') format('woff2');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Playfair Display';
+  src: url('fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Inter';
-    src: url('fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf') format('woff2');
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
+  font-family: 'Playfair Display';
+  src: url('fonts/Playfair_Display/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
 }
 
-/*============*/
 :root {
-    --primary-color: #637545;
-    --secondary-color: #455230;
-    --background-color: #EBEBD8;
-    --accent-color: #455230;
-    --text-color: #EBEBD8;
+  /* Fonts */
+  --font-primary: 'Playfair Display', Georgia, serif;
+  --font-secondary: 'Inter', system-ui, sans-serif; /* optional, for small UI text */
+
+  /* Colors (replace with your palette) */
+  --color-text: #222;
+  --color-bg: #fff;
+  --color-accent: #4f46e5;
+
+  /* Spacing */
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
 }
 
-/*===========================================*/
+/* Reset */
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
-}
-
-html,
-body {
-
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-main {
-    height: 100dvh;
-    overflow-y: scroll;
-    scroll-snap-type: y proximity;
-    scroll-behavior: smooth;
+/* Base */
+body {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
 }
 
-section {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  line-height: 1.2;
 }
-/*===========================================*/
-.navbar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 100;
-    background: rgba(59, 70, 44, 0.85);
-    backdrop-filter: blur(8px);
-    gap: 1rem;
-    display: flex;
-    justify-content: space-between;
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+h3 { font-size: 1.5rem; }
+
+/* Text */
+p {
+  margin-bottom: var(--space-md);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Lists, media, forms */
+ul, ol {
+  list-style: none;
+}
+
+img, video, svg {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Layout helper */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Navigation */
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
+    padding-inline: 1.5rem;
+    background-color: #f7f4e9;
+    color: #1f3d2b;
 }
 
-.logo img {
-    width: 200px;
-    height: auto;
-    display: block;
-    object-fit: contain;
+.nav_logo img {
+    width: auto;
+    height: 80px;
 }
 
-.navbar__list {
+.nav {
     display: flex;
-    align-items: center;
-    list-style: none;
-    gap: 2rem;
-    margin: 0;
-    padding: 0;
-    padding-right: 20px;
+    justify-content: center;
 }
 
-.navbar__list a {
-    font-family: "Inter", sans-serif;
-    text-decoration: none;
-    color: var(--text-color);
+.ul_li {
+    display: flex;
+    gap: 1.5rem;
 }
 
-/*=============================================*/
+.visit_button {
+    justify-self: end;
+}
+
+/* Home */
 .home {
-    min-height: 100dvh;
-    display: flex;
-    justify-content: center;
+    min-height: calc(100dvh - var(--header-height));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    text-align: center;
-    background-image: url("assets/home_image.jpg");
-    background-size: cover;
+    gap: 4rem;
+    padding: 2rem 6rem;        /* space from the screen edges */
+    background: #f6f3e7;       /* use the same cream as your header */
 }
 
-.home__content {
-
+.home_eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
 }
 
-/*=================================*/
-.about {
-    background-color: var(--background-color);
-    margin: 0;
-    padding: 0;
-    /* no padding, so nothing pushes the image away from the edges */
-    min-height: 100dvh;
-    /* section is as tall as the viewport */
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    /* both columns become the full height of the section */
-    gap: 0;
+.home h1 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
 }
 
-.about__content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    /* keeps the text vertically centered */
-    align-items: flex-start;
-    text-align: left;
-    padding: 0 24px;
+.home_content p {
+    max-width: 32rem;
+    margin-bottom: 2rem;
 }
 
-.about__content h1 {
-    font-family: "Playfair Display", sans-serif;
-    font-size: 3rem;
-    margin: 0 0 8px 0;
-    line-height: 1.1;
-    color: var(--accent-color);
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid #1f3d2b;
 }
 
-.about__content p {
-    font-family: "Inter", sans-serif;
-    font-style: italic;
-    margin: 0;
-    /* removes the default top margin */
+.btn_primary {
+    background: #1f3d2b;
+    color: #fff;
 }
 
-.about__image {
-    flex: 1;
-    min-width: 0;
-    position: relative;
-}
-
-.about__image img {
-    position: absolute;
-    inset: 0;
-    /* top, right, bottom, left = 0 */
+/* Photo */
+.home_photo {
+    justify-self: end;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* fills the whole column and crops instead of shrinking */
-    object-position: center;
-    display: block;
+    max-width: 520px;
 }
 
-/*=========================*/
-.owner {
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--background-color);
-}
-
-.owner__picture {
-    width: 200px;
-}
-
-.owner__picture img {
-    inset: 0;
+.home_photo img {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1 / 1.1;
     object-fit: cover;
-    object-position: center;
-    display: block;
+    border-radius: 999px 999px 12px 12px;  /* arch shape */
 }
 
-/*=======================================*/
-.plants {
-    background-color: var(--background-color);
-    min-height: 100dvh;
+.home_photo figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
 }
-
