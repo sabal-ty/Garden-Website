@@ -361,6 +361,7 @@ button {
   --plants-pill: #eceedc;
   --plants-cta: #e8edd6;
 
+  font-family: var(--font-secondary); /* sans body text; serif only on titles */
   background: var(--plants-bg);
   padding: 3rem 1.5rem 4rem;
   color: var(--plants-text);
@@ -371,7 +372,7 @@ button {
   margin: 0 auto;
 }
 
-/* ---------- Header ---------- */
+/* Header */
 .plants_header {
   margin-bottom: 1.75rem;
 }
@@ -405,7 +406,7 @@ button {
   margin: 0;
 }
 
-/* ---------- Filter pills ---------- */
+/* Filter pills */
 .plants_filters {
   display: flex;
   flex-wrap: wrap;
@@ -433,7 +434,7 @@ button {
   background: var(--plants-lime);
 }
 
-/* ---------- Grid ---------- */
+/* Grid */
 .plants_grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -441,7 +442,7 @@ button {
   margin-bottom: 2.5rem;
 }
 
-/* ---------- Card ---------- */
+/* Card */
 .plant_card {
   display: flex;
   flex-direction: column;
@@ -516,11 +517,13 @@ button {
   transition: transform 0.2s ease;
 }
 
-.plant_link:hover {
+.plant_link:hover,
+.plant_link:focus-visible {
+  color: var(--plants-ink);
   transform: translate(2px, -2px);
 }
 
-/* ---------- Bottom call-to-action bar ---------- */
+/* Bottom call-to-action bar */
 .plants_cta {
   display: flex;
   align-items: center;
@@ -551,43 +554,6 @@ button {
 }
 
 .plants_cta_link:hover {
+  color: var(--plants-ink);
   text-decoration: underline;
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .plants_grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .plants {
-    padding: 2rem 1rem 3rem;
-  }
-
-  .plants_filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.4rem;
-    scrollbar-width: none;
-  }
-
-  .plants_filter {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .plants_grid {
-    gap: 1.5rem 1rem;
-  }
-
-  .plant_name {
-    font-size: 1.15rem;
-  }
-
-  .plants_cta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
