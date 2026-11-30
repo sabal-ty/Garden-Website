@@ -250,7 +250,7 @@ button {
 /*break home */
 
 .home-break {
-  background-color: #e9efd8;        /* pale green background */
+  background-color: #e9efd8; /* pale green background */
   padding: 4rem 2rem;
 }
 
@@ -270,7 +270,7 @@ button {
 }
 
 .break-title {
-  font-family: var(--font-primary);   /* your serif font */
+  font-family: var(--font-primary); /* your serif font */
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 400;
   line-height: 1.1;
@@ -296,7 +296,7 @@ button {
 
 /* card */
 .break-card {
-  background-color: #f6f4e8;          /* cream card, no border */
+  background-color: #f6f4e8; /* cream card, no border */
   padding: 1.5rem;
   font-family: var(--font-secondary);
   color: #1f3d2b;
@@ -337,14 +337,257 @@ button {
   display: inline-block;
   padding: 0.85rem 1.5rem;
   border: 1px solid #1f3d2b;
-  border-radius: 999px;               /* makes it a pill */
+  border-radius: 999px; /* makes it a pill */
   color: #1f3d2b;
   font-size: 0.9rem;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .card-btn:hover {
   background-color: #1f3d2b;
   color: #f6f4e8;
+}
+
+/* ---------- Plants section ---------- */
+.plants {
+  --plants-bg: #f6f4e8;
+  --plants-ink: #1f3d2b;
+  --plants-text: #2f3e34;
+  --plants-muted: #5d6b62;
+  --plants-lime: #d9e8a4;
+  --plants-pill: #eceedc;
+  --plants-cta: #e8edd6;
+
+  background: var(--plants-bg);
+  padding: 3rem 1.5rem 4rem;
+  color: var(--plants-text);
+}
+
+.plants_content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.plants_header {
+  margin-bottom: 1.75rem;
+}
+
+.plants_label {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--plants-ink);
+  margin: 0 0 1rem;
+}
+
+.plants_title {
+  font-family: var(--font-primary); /* your serif font */
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--plants-ink);
+  margin: 0 0 1rem;
+}
+
+.plants_intro {
+  font-size: 1rem;
+  color: var(--plants-text);
+  margin: 0 0 0.9rem;
+}
+
+.plants_note {
+  font-size: 0.8rem;
+  color: var(--plants-muted);
+  margin: 0;
+}
+
+/* ---------- Filter pills ---------- */
+.plants_filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.plants_filter {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--plants-ink);
+  background: var(--plants-pill);
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.plants_filter:hover {
+  background: #e0e6c6;
+}
+
+.plants_filter.is-active {
+  background: var(--plants-lime);
+}
+
+/* ---------- Grid ---------- */
+.plants_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Card ---------- */
+.plant_card {
+  display: flex;
+  flex-direction: column;
+}
+
+.plant_media {
+  position: relative;
+  aspect-ratio: 1 / 1.1;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+  background: #e9e4d2;
+}
+
+.plant_media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.plant_card:hover .plant_media img {
+  transform: scale(1.04);
+}
+
+.plant_badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  background: var(--plants-lime);
+  color: var(--plants-ink);
+  font-size: 0.65rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.plant_name {
+  font-family: var(--font-primary);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--plants-ink);
+  margin: 0 0 0.35rem;
+}
+
+.plant_desc {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--plants-text);
+  margin: 0 0 0.6rem;
+}
+
+.plant_footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.plant_price {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--plants-ink);
+}
+
+.plant_link {
+  color: var(--plants-ink);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.plant_link:hover {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Bottom call-to-action bar ---------- */
+.plants_cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--plants-cta);
+  padding: 1.1rem 1.5rem;
+  border-radius: 4px;
+}
+
+.plants_cta_title {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  color: var(--plants-ink);
+  margin: 0;
+}
+
+.plants_cta_text {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.plants_cta_link {
+  font-size: 0.85rem;
+  color: var(--plants-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.plants_cta_link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .plants_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .plants {
+    padding: 2rem 1rem 3rem;
+  }
+
+  .plants_filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+  }
+
+  .plants_filter {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .plants_grid {
+    gap: 1.5rem 1rem;
+  }
+
+  .plant_name {
+    font-size: 1.15rem;
+  }
+
+  .plants_cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
