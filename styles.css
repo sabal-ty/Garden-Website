@@ -1,8 +1,7 @@
-/* Import variable fonts from local fonts folder */
+/* ---------- Fonts ---------- */
 @font-face {
   font-family: "Inter";
   src: url("fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
-  font-style: normal;
   font-weight: 100 900;
   font-display: swap;
 }
@@ -10,7 +9,6 @@
 @font-face {
   font-family: "Playfair Display";
   src: url("fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf") format("truetype");
-  font-style: normal;
   font-weight: 400 900;
   font-display: swap;
 }
@@ -23,31 +21,25 @@
   font-display: swap;
 }
 
+/* ---------- Variables ---------- */
 :root {
-  /* Fonts */
   --font-primary: "Playfair Display", Georgia, serif;
-  --font-secondary:
-    "Inter", system-ui, sans-serif;
-  /* optional, for small UI text */
+  --font-secondary: "Inter", system-ui, sans-serif;
 
-  /* Colors (replace with your palette) */
-  --color-text: #222;
-  --color-bg: #fff;
-  --color-accent: #4f46e5;
-
-  /* Spacing */
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 2rem;
+  --green: #1f3d2b;
+  --cream: #f6f4e8;
+  --sage: #e9efd8;
+  --lime: #d9e8a4;
+  --pill: #eceedc;
+  --line: #dfe3d0;
 
   --header-height: 81px;
   --strip-height: 44px;
-
   /* One shared page gutter so every section lines up (content max 1200px) */
   --gutter: max(1.5rem, calc((100% - 1200px) / 2));
 }
 
-/* Reset */
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -61,35 +53,26 @@ html {
   scroll-behavior: smooth;
 }
 
-main {
-  min-height: 100vh;
-}
-
-/* Base */
 body {
   font-family: var(--font-primary);
-  font-size: 1rem;
-  font-weight: 400;
   line-height: 1.7;
-  color: var(--color-text);
-  background: var(--color-bg);
+  color: #222;
+  background: #fff;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Headings */
+/* Every h2/h3 on the page is regular weight; only the h1 is bold */
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
+h3 {
   font-family: var(--font-primary);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
 }
 
 h1 {
   font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
 }
 
 h2 {
@@ -100,9 +83,8 @@ h3 {
   font-size: 1.5rem;
 }
 
-/* Text */
 p {
-  margin-bottom: var(--space-md);
+  margin-bottom: 1rem;
 }
 
 a {
@@ -112,65 +94,134 @@ a {
 
 a:hover,
 a:focus-visible {
-  color: var(--color-accent);
+  color: #4f46e5;
 }
 
-/* Lists, media, forms */
-ul,
-ol {
+ul {
   list-style: none;
 }
 
 img,
-video,
 svg {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
+/* All inline SVGs are outline icons */
+svg {
+  fill: none;
+  stroke: currentColor;
 }
 
 button {
-  cursor: pointer;
-  border: none;
+  font: inherit;
+  color: inherit;
   background: none;
+  border: none;
+  cursor: pointer;
 }
 
-/* Layout helper */
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
+/* ---------- Shared pieces ---------- */
+.btn,
+.card-btn {
+  display: inline-block;
+  border: 1px solid var(--green);
+  border-radius: 999px;
 }
 
-/* Navigation */
+.btn {
+  padding: 0.9rem 1.5rem;
+}
+
+.btn_primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.break-title,
+.plants_title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.home_photo img,
+.about_photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  object-fit: cover;
+}
+
+.plant_media img,
+.gallery_grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Help, Gallery, Tips, Testimonials, FAQ and Contact share one layout */
+.help,
+.gallery,
+.tips,
+.testimonials,
+.faq,
+.contact {
+  padding: 4rem var(--gutter);
+  color: var(--green);
+  font-family: var(--font-secondary);
+}
+
+.help,
+.tips,
+.faq {
+  background: var(--cream);
+}
+
+.gallery,
+.testimonials,
+.contact {
+  background: var(--sage);
+}
+
+.help_label,
+.gallery_label,
+.tips_label,
+.testimonials_label,
+.faq_label,
+.contact_label {
+  margin-bottom: 1.5rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.help_card,
+.tips_card,
+.testimonial_card {
+  padding: 1.25rem;
+}
+
+.tips_grid,
+.testimonials_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ---------- Header ---------- */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding-inline: var(--gutter);
-  background-color: #f7f4e9;
-  color: #1f3d2b;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  background: var(--cream);
+  color: var(--green);
   border-bottom: 1px solid #d5daca;
 }
 
 .nav_logo img {
-  width: auto;
   height: 80px;
-}
-
-.nav {
-  display: flex;
-  justify-content: center;
 }
 
 .ul_li {
@@ -178,7 +229,7 @@ button {
   gap: 2rem;
 }
 
-/* Home */
+/* ---------- Home ---------- */
 .home {
   min-height: calc(100dvh - var(--header-height) - var(--strip-height));
   display: grid;
@@ -186,22 +237,20 @@ button {
   align-items: center;
   gap: 4rem;
   padding: 4rem var(--gutter);
-  background: #f6f3e7;
-  /* use the same cream as your header */
-  color: #1f3d2b;
+  background: var(--cream);
+  color: var(--green);
 }
 
 .home_eyebrow {
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  margin-bottom: 1.5rem;
 }
 
 .home h1 {
+  margin-bottom: 1.5rem;
   font-size: clamp(3rem, 6vw, 5.5rem);
   line-height: 1.05;
-  margin-bottom: 1.5rem;
 }
 
 .home_content p {
@@ -210,7 +259,9 @@ button {
 }
 
 .home_content .home_tagline {
-  margin-bottom: 0;
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
 }
 
 .home_actions {
@@ -219,26 +270,6 @@ button {
   gap: 0.75rem;
 }
 
-.home_tagline {
-  margin: 1.5rem 0 0;
-  font-size: 0.85rem;
-  font-style: italic;
-}
-
-/* Buttons */
-.btn {
-  display: inline-block;
-  padding: 0.9rem 1.5rem;
-  border-radius: 999px;
-  border: 1px solid #1f3d2b;
-}
-
-.btn_primary {
-  background: #1f3d2b;
-  color: #fff;
-}
-
-/* Photo */
 .home_photo {
   justify-self: end;
   width: 100%;
@@ -246,11 +277,7 @@ button {
 }
 
 .home_photo img {
-  width: 100%;
-  aspect-ratio: 1 / 1.1;
-  object-fit: cover;
-  border-radius: 999px 999px 12px 12px;
-  /* arch shape */
+  border-radius: 999px 999px 12px 12px; /* arch shape */
 }
 
 .home_photo figcaption {
@@ -258,39 +285,30 @@ button {
   font-size: 0.85rem;
 }
 
-/* Info strip */
+/* ---------- Info strip ---------- */
 .info_strip {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.25rem 1.5rem;
-  background-color: #1f3d2b;
-  color: #f7f4e9;
-  padding: 0 var(--gutter);
   min-height: var(--strip-height);
+  padding: 0 var(--gutter);
+  background: var(--green);
+  color: var(--cream);
   font-size: 0.9rem;
 }
 
 .info_content:first-child {
-  color: #d9e9a5;
+  color: var(--lime);
 }
 
-/*break home */
-
+/* ---------- Seasonal cards ---------- */
 .home-break {
-  background-color: #e9efd8;
-  /* pale green background */
   padding: 5rem var(--gutter);
-  display: flex;
-  align-items: center;
-  /* centers the content vertically */
+  background: var(--sage);
+  color: var(--green);
 }
 
-.break-content {
-  width: 100%;
-}
-
-/* header row: title left, label right */
 .break-header {
   display: flex;
   justify-content: space-between;
@@ -300,118 +318,75 @@ button {
   margin-bottom: 2rem;
 }
 
-.break-title {
-  font-family: var(--font-primary);
-  /* your serif font */
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: #1f3d2b;
-  margin: 0;
-}
-
 .break-label {
+  margin: 0;
   font-family: var(--font-secondary);
   font-size: 0.75rem;
-  text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #1f3d2b;
-  margin: 0;
+  text-transform: uppercase;
 }
 
-/* 3-column grid, stacks on small screens */
 .break-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
 }
 
-/* card */
 .break-card {
-  background-color: #f6f4e8;
-  /* cream card, no border */
-  padding: 1.75rem;
-  font-family: var(--font-secondary);
-  color: #1f3d2b;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-
-.break-card p {
-  margin: 0;
+  padding: 1.75rem;
+  background: var(--cream);
+  font-family: var(--font-secondary);
 }
 
 .card-eyebrow {
+  margin-bottom: 1.25rem;
   font-size: 0.7rem;
-  text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin-bottom: 1.25rem !important;
+  text-transform: uppercase;
+}
+
+.card-date,
+.card-text {
+  font-size: 0.95rem;
 }
 
 .card-date {
-  font-size: 0.95rem;
-  margin-bottom: 0.9rem !important;
+  margin-bottom: 0.9rem;
 }
 
 .card-title {
-  font-family: var(--font-primary);
+  margin-bottom: 0.9rem;
   font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 0 0 0.9rem;
 }
 
 .card-text {
-  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
   line-height: 1.6;
-  margin-bottom: 1.5rem !important;
 }
 
-/* outlined pill button */
 .card-btn {
-  margin-top: auto;
-  /* keeps buttons level across cards */
-  display: inline-block;
+  margin-top: auto; /* keeps buttons level across cards */
   padding: 0.85rem 1.5rem;
-  border: 1px solid #1f3d2b;
-  border-radius: 999px;
-  /* makes it a pill */
-  color: #1f3d2b;
   font-size: 0.9rem;
-  text-decoration: none;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+  transition: 0.2s;
 }
 
 .card-btn:hover {
-  background-color: #1f3d2b;
-  color: #f6f4e8;
+  background: var(--green);
+  color: var(--cream);
 }
 
-/* ---------- Plants section ---------- */
+/* ---------- Plants ---------- */
 .plants {
-  --plants-bg: #f6f4e8;
-  --plants-ink: #1f3d2b;
-  --plants-text: #2f3e34;
-  --plants-muted: #5d6b62;
-  --plants-lime: #d9e8a4;
-  --plants-pill: #eceedc;
-  --plants-cta: #e8edd6;
-
-  font-family: var(--font-secondary);
-  /* sans body text; serif only on titles */
-  background: var(--plants-bg);
   padding: 4rem var(--gutter) 0;
-  color: var(--plants-text);
+  background: var(--cream);
+  color: #2f3e34;
+  font-family: var(--font-secondary);
 }
 
-.plants_content {
-  width: 100%;
-}
-
-/* Header */
 .plants_header {
   margin-bottom: 2rem;
 }
@@ -420,34 +395,25 @@ button {
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--plants-ink);
-  margin: 0 0 1rem;
+  color: var(--green);
 }
 
 .plants_title {
-  font-family: var(--font-primary);
-  /* your serif font */
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--plants-ink);
-  margin: 0 0 1rem;
+  margin-bottom: 1rem;
+  color: var(--green);
 }
 
 .plants_intro {
   max-width: 36rem;
-  font-size: 1rem;
-  color: var(--plants-text);
-  margin: 0 0 0.9rem;
+  margin-bottom: 0.9rem;
 }
 
 .plants_note {
-  font-size: 0.8rem;
-  color: var(--plants-muted);
   margin: 0;
+  font-size: 0.8rem;
+  color: #5d6b62;
 }
 
-/* Filter pills */
 .plants_filters {
   display: flex;
   flex-wrap: wrap;
@@ -456,15 +422,12 @@ button {
 }
 
 .plants_filter {
-  font: inherit;
-  font-size: 0.85rem;
-  color: var(--plants-ink);
-  background: var(--plants-pill);
-  border: none;
-  border-radius: 999px;
   padding: 0.7rem 1.1rem;
-  cursor: pointer;
-  transition: background 0.2s ease;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--green);
+  font-size: 0.85rem;
+  transition: background 0.2s;
 }
 
 .plants_filter:hover {
@@ -472,10 +435,9 @@ button {
 }
 
 .plants_filter.is-active {
-  background: var(--plants-lime);
+  background: var(--lime);
 }
 
-/* Grid */
 .plants_grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -483,7 +445,6 @@ button {
   margin-bottom: 4rem;
 }
 
-/* Card */
 .plant_card {
   display: flex;
   flex-direction: column;
@@ -492,18 +453,14 @@ button {
 .plant_media {
   position: relative;
   aspect-ratio: 1 / 1.1;
-  border-radius: 6px;
-  overflow: hidden;
   margin-bottom: 0.9rem;
+  overflow: hidden;
+  border-radius: 6px;
   background: #e9e4d2;
 }
 
 .plant_media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.4s;
 }
 
 .plant_card:hover .plant_media img {
@@ -514,28 +471,24 @@ button {
   position: absolute;
   top: 0.6rem;
   left: 0.6rem;
-  background: var(--plants-lime);
-  color: var(--plants-ink);
-  font-size: 0.65rem;
   padding: 0.4rem 0.7rem;
   border-radius: 999px;
+  background: var(--lime);
+  color: var(--green);
+  font-size: 0.65rem;
   line-height: 1;
 }
 
 .plant_name {
-  font-family: var(--font-primary);
+  margin-bottom: 0.35rem;
   font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--plants-ink);
-  margin: 0 0 0.35rem;
+  color: var(--green);
 }
 
 .plant_desc {
+  margin-bottom: 0.6rem;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: var(--plants-text);
-  margin: 0 0 0.6rem;
 }
 
 .plant_footer {
@@ -543,97 +496,90 @@ button {
   justify-content: space-between;
   align-items: center;
   margin-top: auto;
+  color: var(--green);
 }
 
 .plant_price {
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--plants-ink);
 }
 
 .plant_link {
-  color: var(--plants-ink);
-  text-decoration: none;
-  font-size: 1rem;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s;
 }
 
 .plant_link:hover,
 .plant_link:focus-visible {
-  color: var(--plants-ink);
+  color: var(--green);
   transform: translate(2px, -2px);
 }
 
-/* Bottom call-to-action bar */
+/* Call-to-action bar */
 .plants_cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background: var(--plants-cta);
-  padding: 1.5rem var(--gutter);
   margin-inline: calc(var(--gutter) * -1);
+  padding: 1.5rem var(--gutter);
+  background: #e8edd6;
+}
+
+.plants_cta p {
+  margin: 0;
 }
 
 .plants_cta_title {
   font-family: var(--font-primary);
   font-size: 1.15rem;
-  color: var(--plants-ink);
-  margin: 0;
+  color: var(--green);
 }
 
-.plants_cta_text {
+.plants_cta_text,
+.plants_cta_link {
   font-size: 0.85rem;
-  margin: 0;
 }
 
 .plants_cta_link {
-  font-size: 0.85rem;
-  color: var(--plants-ink);
-  text-decoration: none;
+  color: var(--green);
   white-space: nowrap;
 }
 
 .plants_cta_link:hover {
-  color: var(--plants-ink);
+  color: var(--green);
   text-decoration: underline;
 }
 
-/* ---------- About section ---------- */
+/* ---------- About ---------- */
 .about {
   display: grid;
   grid-template-columns: 5fr 6fr;
   align-items: center;
   gap: 3rem;
   padding: 3rem var(--gutter);
-  background: #1f3d2b;
-  color: #f7f4e9;
+  background: var(--green);
+  color: var(--cream);
   font-family: var(--font-secondary);
   font-size: 0.9rem;
 }
 
 .about_photo img {
-  width: 100%;
-  aspect-ratio: 1 / 1.1;
-  object-fit: cover;
-  border-radius: 999px 999px 0 0;
-  /* arch */
+  border-radius: 999px 999px 0 0; /* arch */
+}
+
+.about h2 {
+  margin-bottom: 1.5rem;
 }
 
 .about_eyebrow,
 .about_story {
   font-size: 0.7rem;
   text-transform: uppercase;
-  color: #d9e9a5;
+  color: var(--lime);
 }
 
 .about_eyebrow {
   letter-spacing: 0.04em;
-}
-
-.about h2 {
-  font-weight: 400;
-  margin-bottom: 1.5rem;
 }
 
 .about_story {
@@ -644,46 +590,22 @@ button {
   margin-bottom: 0.5rem;
 }
 
-@media (max-width: 960px) {
-  .about {
-    grid-template-columns: 1fr;
-  }
-
-  .about_photo {
-    max-width: 420px;
-  }
-}
-
-/* ---------- Help section ---------- */
-.help {
-  padding: 4rem var(--gutter);
-  background: #f6f4e8;
-  color: #1f3d2b;
-  font-family: var(--font-secondary);
-}
-
-.help_label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.help h2 {
-  font-weight: 400;
+/* ---------- Help ---------- */
+.help h2,
+.tips h2,
+.contact h2 {
   margin-bottom: 2rem;
 }
 
 .help_grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  align-items: start;
-  /* cards keep their own height, like the design */
+  align-items: start; /* cards keep their own height */
   gap: 1rem;
 }
 
 .help_card {
-  padding: 1.25rem;
-  background: #eceedc;
+  background: var(--pill);
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -695,47 +617,25 @@ button {
   height: 2.25rem;
   margin-bottom: 1rem;
   border-radius: 50%;
-  background: #d9e8a4;
+  background: var(--lime);
 }
 
 .help_icon svg {
   width: 1rem;
   height: 1rem;
-  fill: none;
-  stroke: currentColor;
   stroke-width: 2;
 }
 
-.help_card h3 {
+.help_card h3,
+.tips_card h3 {
   margin-bottom: 0.6rem;
+}
+
+.help_card h3 {
   font-size: 1.35rem;
-  font-weight: 400;
-}
-
-.help_card p {
-  margin-bottom: 1rem;
-}
-
-@media (max-width: 960px) {
-  .help_grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 420px) {
-  .help_grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---------- Gallery ---------- */
-.gallery {
-  padding: 4rem var(--gutter);
-  background: #e9efd8;
-  color: #1f3d2b;
-  font-family: var(--font-secondary);
-}
-
 .gallery_header {
   display: flex;
   justify-content: space-between;
@@ -746,13 +646,7 @@ button {
 }
 
 .gallery_label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
   margin-bottom: 0.75rem;
-}
-
-.gallery h2 {
-  font-weight: 400;
 }
 
 .gallery_grid {
@@ -764,9 +658,6 @@ button {
 }
 
 .gallery_grid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   border-radius: 4px;
 }
 
@@ -796,49 +687,13 @@ button {
 }
 
 .gallery_note {
-  font-size: 0.75rem;
   margin: 0;
-}
-
-@media (max-width: 640px) {
-  .gallery_grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 8rem;
-  }
-
-  .gallery_grid img:nth-child(n) {
-    grid-area: auto;
-  }
+  font-size: 0.75rem;
 }
 
 /* ---------- Tips ---------- */
-.tips {
-  padding: 4rem var(--gutter);
-  background: #f6f4e8;
-  color: #1f3d2b;
-  font-family: var(--font-secondary);
-}
-
-.tips_label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.tips h2 {
-  font-weight: 400;
-  margin-bottom: 2rem;
-}
-
-.tips_grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
 .tips_card {
-  padding: 1.25rem;
-  border: 1px solid #dfe3d0;
+  border: 1px solid var(--line);
   border-radius: 6px;
   font-size: 0.85rem;
 }
@@ -847,74 +702,46 @@ button {
   width: 1.25rem;
   height: 1.25rem;
   margin-bottom: 1rem;
-  fill: none;
-  stroke: currentColor;
   stroke-width: 1.5;
-}
-
-.tips_card h3 {
-  margin-bottom: 0.6rem;
-  font-weight: 400;
 }
 
 .tips_card p {
   margin-bottom: 1.25rem;
 }
 
-@media (max-width: 768px) {
-  .tips_grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- Testimonials ---------- */
-.testimonials {
-  padding: 4rem var(--gutter);
-  background: #e9efd8;
-  color: #1f3d2b;
-  font-family: var(--font-secondary);
-}
-
-.testimonials_label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
 .testimonials h2 {
-  font-weight: 400;
   margin-bottom: 1.5rem;
 }
 
 .testimonials_note {
-  font-size: 0.8rem;
   margin-bottom: 2rem;
+  font-size: 0.8rem;
 }
 
 .testimonials_grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: start; /* cards keep their own height, like the design */
-  gap: 1.5rem;
+  align-items: start; /* cards keep their own height */
 }
 
 .testimonial_card {
-  padding: 1.25rem;
-  background: #f6f4e8;
+  background: var(--cream);
   font-size: 0.8rem;
+}
+
+.testimonial_mark,
+.testimonial_quote {
+  font-family: var(--font-primary);
 }
 
 .testimonial_mark {
   display: block;
   margin-bottom: 1rem;
-  font-family: var(--font-primary);
   font-size: 1.5rem;
   line-height: 1;
 }
 
 .testimonial_quote {
   margin-bottom: 1.25rem;
-  font-family: var(--font-primary);
   font-size: 1.35rem;
   line-height: 1.25;
 }
@@ -927,39 +754,22 @@ button {
   margin: 0;
 }
 
-@media (max-width: 768px) {
-  .testimonials_grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- FAQ ---------- */
 .faq {
   display: grid;
   grid-template-columns: 2fr 3fr;
   align-items: start;
   gap: 4rem;
-  padding: 4rem var(--gutter);
-  background: #f6f4e8;
-  color: #1f3d2b;
-  font-family: var(--font-secondary);
   font-size: 0.85rem;
 }
 
-.faq_label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
 .faq h2 {
-  font-weight: 400;
   margin-bottom: 1.5rem;
 }
 
 .faq details {
-  border-top: 1px solid #dfe3d0;
   padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
 }
 
 .faq summary {
@@ -987,31 +797,9 @@ button {
   margin: 1rem 0 0;
 }
 
-@media (max-width: 768px) {
-  .faq {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
 /* ---------- Contact ---------- */
 .contact {
-  padding: 4rem var(--gutter);
-  background: #e9efd8;
-  color: #1f3d2b;
-  font-family: var(--font-secondary);
   font-size: 0.85rem;
-}
-
-.contact_label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.contact h2 {
-  font-weight: 400;
-  margin-bottom: 2rem;
 }
 
 .contact_grid {
@@ -1033,7 +821,7 @@ button {
 .contact_map::after {
   content: "";
   position: absolute;
-  background: #f6f4e8;
+  background: var(--cream);
 }
 
 .contact_map::before {
@@ -1058,8 +846,8 @@ button {
   left: 20%;
   z-index: 1; /* sits above the roads */
   padding: 1rem;
-  background: #f6f4e8;
   border-radius: 6px;
+  background: var(--cream);
 }
 
 .contact_pin p {
@@ -1076,7 +864,6 @@ button {
 .contact_info h3 {
   margin-bottom: 1rem;
   font-size: 1.75rem;
-  font-weight: 400;
 }
 
 .contact_title {
@@ -1092,24 +879,17 @@ button {
   font-size: 0.75rem;
 }
 
-@media (max-width: 768px) {
-  .contact_grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
 /* ---------- Footer ---------- */
 .footer {
   padding: 4rem var(--gutter) 3rem;
-  background: #1f3d2b;
-  color: #f7f4e9;
+  background: var(--green);
+  color: var(--cream);
   font-family: var(--font-secondary);
   font-size: 0.9rem;
 }
 
 .footer a:hover {
-  color: #d9e9a5; /* replaces the purple hover from your global styles */
+  color: var(--lime);
 }
 
 .footer_grid {
@@ -1129,16 +909,12 @@ button {
 .footer_tagline,
 .footer_title {
   font-family: var(--font-primary);
-  color: #d9e9a5;
-}
-
-.footer_tagline {
   font-size: 1.1rem;
+  color: var(--lime);
 }
 
 .footer_title {
   margin-bottom: 1rem;
-  font-size: 1.1rem;
 }
 
 .footer li {
@@ -1151,13 +927,14 @@ button {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  background: #d9e9a5;
-  color: #1f3d2b;
+  background: var(--lime);
+  color: var(--green);
   font-weight: 700;
 }
 
-.footer_social:hover {
-  color: #1f3d2b;
+/* Needs the extra .footer so it beats ".footer a:hover" above */
+.footer .footer_social:hover {
+  color: var(--green);
 }
 
 .footer_bottom {
@@ -1174,26 +951,11 @@ button {
 }
 
 .footer_bottom a {
-  color: #d9e9a5;
+  color: var(--lime);
 }
 
-@media (max-width: 768px) {
-  .footer_grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer_grid {
-    grid-template-columns: 1fr;
-  }
-}
-/* ---------- Responsive ---------- */
+/* ---------- Responsive (widest to narrowest, so later rules win) ---------- */
 @media (max-width: 960px) {
-  .plants_grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .home {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -1201,17 +963,44 @@ button {
     padding-block: 3rem;
   }
 
+  .home_photo,
+  .about_photo {
+    max-width: 420px;
+  }
+
   .home_photo {
     justify-self: start;
-    max-width: 420px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .plants_grid,
+  .help_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .tips_grid,
+  .testimonials_grid,
+  .faq,
+  .contact_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq,
+  .contact_grid {
+    gap: 2rem;
+  }
+
+  .footer_grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  :root {
-    --header-height: 104px;
-  }
-
   .header {
     display: flex;
     flex-direction: column;
@@ -1251,10 +1040,26 @@ button {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .gallery_grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 8rem;
+  }
+
+  .gallery_grid img:nth-child(n) {
+    grid-area: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer_grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 420px) {
-  .plants_grid {
+  .plants_grid,
+  .help_grid {
     grid-template-columns: 1fr;
   }
 }
