@@ -867,6 +867,237 @@ button {
   }
 }
 
+/* ---------- Testimonials ---------- */
+.testimonials {
+  padding: 4rem var(--gutter);
+  background: #e9efd8;
+  color: #1f3d2b;
+  font-family: var(--font-secondary);
+}
+
+.testimonials_label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.testimonials h2 {
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.testimonials_note {
+  font-size: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.testimonials_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start; /* cards keep their own height, like the design */
+  gap: 1.5rem;
+}
+
+.testimonial_card {
+  padding: 1.25rem;
+  background: #f6f4e8;
+  font-size: 0.8rem;
+}
+
+.testimonial_mark {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.testimonial_quote {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-primary);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.testimonial_name {
+  margin-bottom: 0.4rem;
+}
+
+.testimonial_place {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .testimonials_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: start;
+  gap: 4rem;
+  padding: 4rem var(--gutter);
+  background: #f6f4e8;
+  color: #1f3d2b;
+  font-family: var(--font-secondary);
+  font-size: 0.85rem;
+}
+
+.faq_label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.faq h2 {
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.faq details {
+  border-top: 1px solid #dfe3d0;
+  padding: 1.25rem 0;
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  list-style: none; /* hides the default arrow */
+}
+
+.faq summary::-webkit-details-marker {
+  display: none; /* hides the arrow in Safari */
+}
+
+.faq summary::after {
+  content: "+";
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 768px) {
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  padding: 4rem var(--gutter);
+  background: #e9efd8;
+  color: #1f3d2b;
+  font-family: var(--font-secondary);
+  font-size: 0.85rem;
+}
+
+.contact_label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.contact h2 {
+  font-weight: 400;
+  margin-bottom: 2rem;
+}
+
+.contact_grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+}
+
+/* Map placeholder: green box with two "roads" */
+.contact_map {
+  position: relative;
+  height: 14rem;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background: #dfe5cc;
+}
+
+.contact_map::before,
+.contact_map::after {
+  content: "";
+  position: absolute;
+  background: #f6f4e8;
+}
+
+.contact_map::before {
+  top: -10%;
+  left: 55%;
+  width: 1.5rem;
+  height: 120%;
+  transform: rotate(10deg);
+}
+
+.contact_map::after {
+  top: 35%;
+  left: -5%;
+  width: 110%;
+  height: 1.5rem;
+  transform: rotate(-14deg);
+}
+
+.contact_pin {
+  position: absolute;
+  top: 38%;
+  left: 20%;
+  z-index: 1; /* sits above the roads */
+  padding: 1rem;
+  background: #f6f4e8;
+  border-radius: 6px;
+}
+
+.contact_pin p {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 1rem;
+}
+
+.contact_pin small {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.contact_info h3 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.contact_title {
+  text-transform: uppercase;
+}
+
+.contact_link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.contact_note {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .contact_grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .plants_grid {
