@@ -59,7 +59,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--header-height);
+  scroll-behavior: smooth;
 }
 
 main {
