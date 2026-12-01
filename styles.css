@@ -1098,6 +1098,96 @@ button {
     gap: 2rem;
   }
 }
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 4rem var(--gutter) 3rem;
+  background: #1f3d2b;
+  color: #f7f4e9;
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+}
+
+.footer a:hover {
+  color: #d9e9a5; /* replaces the purple hover from your global styles */
+}
+
+.footer_grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.3fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.footer_name {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-primary);
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.footer_tagline,
+.footer_title {
+  font-family: var(--font-primary);
+  color: #d9e9a5;
+}
+
+.footer_tagline {
+  font-size: 1.1rem;
+}
+
+.footer_title {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.footer li {
+  margin-bottom: 0.9rem;
+}
+
+.footer_social {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #d9e9a5;
+  color: #1f3d2b;
+  font-weight: 700;
+}
+
+.footer_social:hover {
+  color: #1f3d2b;
+}
+
+.footer_bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #4a6454;
+  font-size: 0.8rem;
+}
+
+.footer_bottom p {
+  margin: 0;
+}
+
+.footer_bottom a {
+  color: #d9e9a5;
+}
+
+@media (max-width: 768px) {
+  .footer_grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer_grid {
+    grid-template-columns: 1fr;
+  }
+}
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .plants_grid {
