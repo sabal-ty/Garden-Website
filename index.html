@@ -19,10 +19,12 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#plants">Plants</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <a href="#contact" class="btn btn_primary header_btn">Message Us</a>
   </header>
   <main>
     <section id="home" class="home">
@@ -47,53 +49,52 @@
     </section>
     <div class="info_strip">
       <div class="info_content">Come by, stay a little.</div>
-      <div class="info_content">Daily, 8:00 AM–5:00 PM</div>
+      <div class="info_content">Daily, 8:00 AM–5:00 PM · sample hours</div>
       <div class="info_content">Brgy. 1, Malaybalay City, Bukidnon</div>
     </div>
 
     <section class="home-break">
-      <div class="break-intro">
-        <p class="break-eyebrow">The Garden Notebook / 01</p>
-        <h2 class="break-title">Small leaves.<br />Big surprises.</h2>
-        <p class="break-text">
-          A few little wonders to help you see your green companions in a
-          whole new light.
-        </p>
-        <p class="break-note">There's always more to grow curious about.</p>
-      </div>
+      <div class="break-content">
+        <div class="break-header">
+          <h2 class="break-title">Good things are growing.</h2>
+          <p class="break-label">Seasonal happenings · Sample offers</p>
+        </div>
 
-      <ol class="break-list">
-        <li class="break-item">
-          <span class="break-num">01</span>
-          <div>
-            <h3>Some plants have a bedtime.</h3>
-            <p>
-              Prayer plants lift their leaves at night and lower them by day.
-              This daily movement is called nyctinasty.
+        <div class="break-grid">
+          <article class="break-card">
+            <p class="card-eyebrow">01 / Plant of the month</p>
+            <p class="card-date">December 2026</p>
+            <h3 class="card-title">Meet the mighty monstera</h3>
+            <p class="card-text">
+              Big personality, beautiful leaves. Find your new favorite green
+              companion.
             </p>
-          </div>
-        </li>
-        <li class="break-item">
-          <span class="break-num">02</span>
-          <div>
-            <h3>Ferns skip the flowers.</h3>
-            <p>
-              No blooms, no seeds. Ferns reproduce through tiny spores, often
-              found in clusters underneath their fronds.
+            <a href="#plants" class="card-btn">Meet the plants</a>
+          </article>
+
+          <article class="break-card">
+            <p class="card-eyebrow">02 / Weekend special</p>
+            <p class="card-date">December 5–6, 2026</p>
+            <h3 class="card-title">Fresh herbs, happy kitchen</h3>
+            <p class="card-text">
+              Enjoy a sample 10% weekend offer on basil, mint, and other
+              kitchen favorites.
             </p>
-          </div>
-        </li>
-        <li class="break-item">
-          <span class="break-num">03</span>
-          <div>
-            <h3>Succulents bring their own water.</h3>
-            <p>
-              Their fleshy leaves, stems or roots store water, helping them
-              weather dry spells in their native habitats.
+            <a href="#plants" class="card-btn">Explore herbs</a>
+          </article>
+
+          <article class="break-card">
+            <p class="card-eyebrow">03 / Grow together</p>
+            <p class="card-date">December 12, 2026</p>
+            <h3 class="card-title">A little potting know-how</h3>
+            <p class="card-text">
+              Join a sample hands-on potting workshop. Message us to ask about
+              upcoming sessions.
             </p>
-          </div>
-        </li>
-      </ol>
+            <a href="#contact" class="card-btn">Ask about workshops</a>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section id="plants" class="plants">
@@ -280,7 +281,7 @@
         </ul>
       </div>
     </section>
-    <div class="help">
+    <div id="services" class="help">
       <p class="help_label">A helping hand</p>
       <h2>Let’s help your garden thrive.</h2>
 
@@ -333,6 +334,24 @@
         </div>
       </div>
     </div>
+    <section class="owner">
+      <div class="owner_photo">
+        <p class="owner_photo_title">Owner portrait</p>
+        <p class="owner_photo_note">Add owner photo</p>
+      </div>
+
+      <div class="owner_content">
+        <p class="owner_label">Meet the owner</p>
+        <h2>Rooted in a love<br />for growing things.</h2>
+        <h3 class="owner_name">[Owner name]</h3>
+        <p class="owner_role">Founder &amp; plant enthusiast</p>
+        <p class="owner_text">
+          What began as a few plants on a windowsill grew into a place to share
+          the joy of greener living. [Owner name] is here to help you find
+          plants you love—and feel confident caring for them.
+        </p>
+      </div>
+    </section>
     <div id="gallery" class="gallery">
       <div class="gallery_header">
         <div>
@@ -353,79 +372,7 @@
 
       <p class="gallery_note">A little inspiration from our garden. Images are illustrative.</p>
     </div>
-    <div class="tips">
-      <p class="tips_label">A little know-how goes a long way</p>
-      <h2>Happy plants start here.</h2>
-
-      <div class="tips_grid">
-        <div class="tips_card">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" />
-          </svg>
-          <h3>Watering</h3>
-          <p>More love doesn’t always mean more water.</p>
-          <a href="#">Read more +</a>
-        </div>
-
-        <div class="tips_card">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" />
-          </svg>
-          <h3>Sunlight</h3>
-          <p>Find the sunny spot your plant will love.</p>
-          <a href="#">Read more +</a>
-        </div>
-
-        <div class="tips_card">
-          <svg viewBox="0 0 24 24">
-            <path d="M5 10h14l-2 10H7zM12 10V4M12 7c-3 0-4-2-4-3M12 7c3 0 4-2 4-3" />
-          </svg>
-          <h3>Repotting</h3>
-          <p>A little more room for growing roots.</p>
-          <a href="#">Read more +</a>
-        </div>
-      </div>
-    </div>
-  </main>
-  <div class="testimonials">
-  <p class="testimonials_label">Kind words from our community</p>
-  <h2>Growing a little happiness, together.</h2>
-  <p class="testimonials_note">
-    Editable sample testimonials · replace with real customer stories before publishing.
-  </p>
-
-  <div class="testimonials_grid">
-    <div class="testimonial_card">
-      <span class="testimonial_mark">“</span>
-      <p class="testimonial_quote">
-        “My first plant is still thriving! The advice made all the difference.”
-      </p>
-      <p class="testimonial_name">Mia · editable sample</p>
-      <p class="testimonial_place">Brgy. 1, Malaybalay</p>
-    </div>
-
-    <div class="testimonial_card">
-      <span class="testimonial_mark">“</span>
-      <p class="testimonial_quote">
-        “A lovely place to slow down. I always go home with something green.”
-      </p>
-      <p class="testimonial_name">Jojo · editable sample</p>
-      <p class="testimonial_place">Brgy. 2, Malaybalay</p>
-    </div>
-
-    <div class="testimonial_card">
-      <span class="testimonial_mark">“</span>
-      <p class="testimonial_quote">
-        “We found beautiful little plants for our celebration, without
-        stretching our budget.”
-      </p>
-      <p class="testimonial_name">Ana · editable sample</p>
-      <p class="testimonial_place">Casisang, Malaybalay</p>
-    </div>
-  </div>
-</div>
-<div class="faq">
+    <div class="faq">
   <div class="faq_intro">
     <p class="faq_label">Good questions</p>
     <h2>Before you<br />drop by.</h2>
@@ -516,6 +463,7 @@
     </div>
   </div>
 </div>
+</main>
 <footer class="footer">
   <div class="footer_grid">
     <div>
@@ -525,6 +473,10 @@
         Your neighborhood plant nursery<br />
         in Brgy. 1, Malaybalay City, Bukidnon.
       </p>
+      <a href="#" class="footer_facebook">
+        <span class="footer_social">f</span>
+        Facebook ↗
+      </a>
     </div>
 
     <div>
@@ -539,15 +491,12 @@
       </ul>
     </div>
 
-    <div>
+    <div class="footer_box">
       <p class="footer_title">Drop by the garden</p>
       <p>Daily, 8:00 AM–5:00 PM<br />Sample hours · please confirm</p>
       <p>[Add verified phone number]</p>
-      <p><a href="#">Facebook ↗</a></p>
-      <p><a href="#">Get Directions ↗</a></p>
+      <a href="#" class="btn btn_light">Get Directions ↗</a>
     </div>
-
-    <a href="#" class="footer_social" aria-label="Facebook">f</a>
   </div>
 
   <div class="footer_bottom">

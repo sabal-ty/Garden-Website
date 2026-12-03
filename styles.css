@@ -124,17 +124,24 @@ button {
 /* ---------- Shared pieces ---------- */
 .btn {
   display: inline-block;
+  padding: 0.9rem 1.5rem;
   border: 1px solid var(--green);
   border-radius: 999px;
-}
-
-.btn {
-  padding: 0.9rem 1.5rem;
 }
 
 .btn_primary {
   background: var(--green);
   color: #fff;
+}
+
+.btn_primary:hover {
+  color: #fff;
+}
+
+.btn_light {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--green);
 }
 
 .break-title,
@@ -157,11 +164,10 @@ button {
   object-fit: cover;
 }
 
-/* Help, Gallery, Tips, Testimonials, FAQ and Contact share one layout */
+/* Help, Owner, Gallery, FAQ and Contact share one layout */
 .help,
+.owner,
 .gallery,
-.tips,
-.testimonials,
 .faq,
 .contact {
   padding: 4rem var(--gutter);
@@ -170,21 +176,19 @@ button {
 }
 
 .help,
-.tips,
+.owner,
 .faq {
   background: var(--cream);
 }
 
 .gallery,
-.testimonials,
 .contact {
   background: var(--sage);
 }
 
 .help_label,
+.owner_label,
 .gallery_label,
-.tips_label,
-.testimonials_label,
 .faq_label,
 .contact_label {
   margin-bottom: 1.5rem;
@@ -192,17 +196,8 @@ button {
   text-transform: uppercase;
 }
 
-.help_card,
-.tips_card,
-.testimonial_card {
+.help_card {
   padding: 1.25rem;
-}
-
-.tips_grid,
-.testimonials_grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
 }
 
 /* ---------- Header ---------- */
@@ -226,6 +221,10 @@ button {
 .ul_li {
   display: flex;
   gap: 2rem;
+}
+
+.header_btn {
+  justify-self: end;
 }
 
 /* ---------- Home ---------- */
@@ -301,63 +300,84 @@ button {
   color: var(--lime);
 }
 
-/* ---------- Home break (Garden Notebook) ---------- */
+/* ---------- Seasonal cards ---------- */
 .home-break {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem 4rem;
-  padding: 4rem var(--gutter);
+  padding: 5rem var(--gutter);
   background: var(--sage);
   color: var(--green);
-  font-family: var(--font-secondary);
 }
 
-.break-eyebrow {
-  margin-bottom: 1rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+.break-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.break-label {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.break-title {
-  margin-bottom: 1.25rem;
+.break-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
 }
 
-.break-text {
-  font-size: 0.9rem;
+.break-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.75rem;
+  background: var(--cream);
+  font-family: var(--font-secondary);
+}
+
+.card-eyebrow {
+  margin-bottom: 1.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-date,
+.card-text {
+  font-size: 0.95rem;
+}
+
+.card-date {
+  margin-bottom: 0.9rem;
+}
+
+.card-title {
+  margin-bottom: 0.9rem;
+  font-size: 1.75rem;
+}
+
+.card-text {
+  margin-bottom: 1.5rem;
   line-height: 1.6;
 }
 
-.break-note {
-  margin: 0;
-  font-family: var(--font-primary);
+.card-btn {
+  display: inline-block;
+  margin-top: auto; /* keeps buttons level across cards */
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--green);
+  border-radius: 999px;
   font-size: 0.9rem;
-  font-style: italic;
-  opacity: 0.8;
+  transition: 0.2s;
 }
 
-.break-item {
-  display: grid;
-  grid-template-columns: 3rem 1fr;
-  padding: 1.5rem 0;
-  border-top: 1px solid rgba(31, 61, 43, 0.25);
-}
-
-.break-num {
-  font-family: var(--font-primary);
-  opacity: 0.7;
-}
-
-.break-item h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.4rem;
-}
-
-.break-item p {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  opacity: 0.8;
+.card-btn:hover {
+  background: var(--green);
+  color: var(--cream);
 }
 
 /* ---------- Plants ---------- */
@@ -551,7 +571,6 @@ button {
 
 /* ---------- Help ---------- */
 .help h2,
-.tips h2,
 .contact h2 {
   margin-bottom: 2rem;
 }
@@ -585,13 +604,68 @@ button {
   stroke-width: 2;
 }
 
-.help_card h3,
-.tips_card h3 {
+.help_card h3 {
   margin-bottom: 0.6rem;
+  font-size: 1.35rem;
 }
 
-.help_card h3 {
-  font-size: 1.35rem;
+/* ---------- Owner ---------- */
+.owner {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.owner_photo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1 / 0.95;
+  border: 1px solid #cfd5bc;
+  border-radius: 4px;
+  background: #e6e9d6;
+}
+
+.owner_photo p {
+  margin: 0;
+}
+
+.owner_photo_title {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+}
+
+.owner_photo_note {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.owner_label {
+  margin-bottom: 0.75rem;
+}
+
+.owner h2 {
+  margin-bottom: 1rem;
+}
+
+.owner_name {
+  margin-bottom: 0.25rem;
+  font-size: 1.5rem;
+}
+
+.owner_role {
+  margin-bottom: 1.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.owner_text {
+  max-width: 34rem;
+  font-size: 0.9rem;
 }
 
 /* ---------- Gallery ---------- */
@@ -648,69 +722,6 @@ button {
 .gallery_note {
   margin: 0;
   font-size: 0.75rem;
-}
-
-/* ---------- Tips ---------- */
-.tips_card {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 0.85rem;
-}
-
-.tips_card svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-bottom: 1rem;
-  stroke-width: 1.5;
-}
-
-.tips_card p {
-  margin-bottom: 1.25rem;
-}
-
-/* ---------- Testimonials ---------- */
-.testimonials h2 {
-  margin-bottom: 1.5rem;
-}
-
-.testimonials_note {
-  margin-bottom: 2rem;
-  font-size: 0.8rem;
-}
-
-.testimonials_grid {
-  align-items: start; /* cards keep their own height */
-}
-
-.testimonial_card {
-  background: var(--cream);
-  font-size: 0.8rem;
-}
-
-.testimonial_mark,
-.testimonial_quote {
-  font-family: var(--font-primary);
-}
-
-.testimonial_mark {
-  display: block;
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.testimonial_quote {
-  margin-bottom: 1.25rem;
-  font-size: 1.35rem;
-  line-height: 1.25;
-}
-
-.testimonial_name {
-  margin-bottom: 0.4rem;
-}
-
-.testimonial_place {
-  margin: 0;
 }
 
 /* ---------- FAQ ---------- */
@@ -853,7 +864,8 @@ button {
 
 .footer_grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1.3fr 1fr;
+  grid-template-columns: 2fr 1fr 1.3fr;
+  align-items: start;
   gap: 2rem;
   margin-bottom: 3rem;
 }
@@ -880,6 +892,12 @@ button {
   margin-bottom: 0.9rem;
 }
 
+.footer_facebook {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .footer_social {
   display: grid;
   place-items: center;
@@ -891,8 +909,15 @@ button {
   font-weight: 700;
 }
 
+.footer_box {
+  padding: 1.5rem;
+  border: 1px solid #4a6454;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
 /* Needs the extra .footer so it beats ".footer a:hover" above */
-.footer .footer_social:hover {
+.footer .btn_light:hover {
   color: var(--green);
 }
 
@@ -937,8 +962,7 @@ button {
     justify-self: start;
   }
 
-  .about,
-  .home-break {
+  .about {
     grid-template-columns: 1fr;
   }
 
@@ -949,13 +973,13 @@ button {
 }
 
 @media (max-width: 768px) {
-  .tips_grid,
-  .testimonials_grid,
+  .owner,
   .faq,
   .contact_grid {
     grid-template-columns: 1fr;
   }
 
+  .owner,
   .faq,
   .contact_grid {
     gap: 2rem;
@@ -981,6 +1005,10 @@ button {
   .ul_li {
     gap: 1.1rem;
     font-size: 0.9rem;
+  }
+
+  .header_btn {
+    display: none;
   }
 
   .info_strip {
