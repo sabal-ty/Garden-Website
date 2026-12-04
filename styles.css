@@ -144,7 +144,7 @@ button {
   color: var(--green);
 }
 
-.break-title,
+.categories_title,
 .plants_title {
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   line-height: 1.1;
@@ -164,9 +164,8 @@ button {
   object-fit: cover;
 }
 
-/* Help, Owner, Gallery, FAQ and Contact share one layout */
+/* Help, Gallery, FAQ and Contact share one layout */
 .help,
-.owner,
 .gallery,
 .faq,
 .contact {
@@ -176,7 +175,6 @@ button {
 }
 
 .help,
-.owner,
 .faq {
   background: var(--cream);
 }
@@ -187,7 +185,6 @@ button {
 }
 
 .help_label,
-.owner_label,
 .gallery_label,
 .faq_label,
 .contact_label {
@@ -300,84 +297,78 @@ button {
   color: var(--lime);
 }
 
-/* ---------- Seasonal cards ---------- */
-.home-break {
-  padding: 5rem var(--gutter);
+/* ---------- Categories ---------- */
+.categories {
+  padding: 4rem var(--gutter) 3rem;
   background: var(--sage);
   color: var(--green);
+  font-family: var(--font-secondary);
 }
 
-.break-header {
+.categories_header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
-.break-label {
+.categories_title {
+  font-family: var(--font-primary);
+}
+
+.categories_label {
   margin: 0;
-  font-family: var(--font-secondary);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.break-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-}
-
-.break-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 1.75rem;
-  background: var(--cream);
-  font-family: var(--font-secondary);
-}
-
-.card-eyebrow {
-  margin-bottom: 1.25rem;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.card-date,
-.card-text {
-  font-size: 0.95rem;
+.categories_intro {
+  max-width: 40rem;
+  margin-bottom: 2rem;
 }
 
-.card-date {
-  margin-bottom: 0.9rem;
-}
-
-.card-title {
-  margin-bottom: 0.9rem;
-  font-size: 1.75rem;
-}
-
-.card-text {
+.categories_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
   margin-bottom: 1.5rem;
-  line-height: 1.6;
 }
 
-.card-btn {
-  display: inline-block;
-  margin-top: auto; /* keeps buttons level across cards */
-  padding: 0.85rem 1.5rem;
-  border: 1px solid var(--green);
-  border-radius: 999px;
-  font-size: 0.9rem;
-  transition: 0.2s;
+.category_card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  object-fit: cover;
 }
 
-.card-btn:hover {
-  background: var(--green);
-  color: var(--cream);
+.category_card h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.5rem;
+}
+
+.category_card p {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.category_link {
+  font-size: 0.8rem;
+}
+
+.category_link:hover,
+.category_link:focus-visible {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.categories_note {
+  margin: 0;
+  font-size: 0.7rem;
+  color: #5d6b62;
 }
 
 /* ---------- Plants ---------- */
@@ -407,12 +398,6 @@ button {
 .plants_intro {
   max-width: 36rem;
   margin-bottom: 0.9rem;
-}
-
-.plants_note {
-  margin: 0;
-  font-size: 0.8rem;
-  color: #5d6b62;
 }
 
 .plants_grid {
@@ -468,29 +453,6 @@ button {
   margin-bottom: 0.6rem;
   font-size: 0.8rem;
   line-height: 1.4;
-}
-
-.plant_footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-  color: var(--green);
-}
-
-.plant_price {
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.plant_link {
-  transition: transform 0.2s;
-}
-
-.plant_link:hover,
-.plant_link:focus-visible {
-  color: var(--green);
-  transform: translate(2px, -2px);
 }
 
 /* Call-to-action bar */
@@ -607,65 +569,6 @@ button {
 .help_card h3 {
   margin-bottom: 0.6rem;
   font-size: 1.35rem;
-}
-
-/* ---------- Owner ---------- */
-.owner {
-  display: grid;
-  grid-template-columns: 1fr 2.2fr;
-  align-items: center;
-  gap: 4rem;
-}
-
-.owner_photo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  aspect-ratio: 1 / 0.95;
-  border: 1px solid #cfd5bc;
-  border-radius: 4px;
-  background: #e6e9d6;
-}
-
-.owner_photo p {
-  margin: 0;
-}
-
-.owner_photo_title {
-  font-family: var(--font-primary);
-  font-size: 1.5rem;
-}
-
-.owner_photo_note {
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.owner_label {
-  margin-bottom: 0.75rem;
-}
-
-.owner h2 {
-  margin-bottom: 1rem;
-}
-
-.owner_name {
-  margin-bottom: 0.25rem;
-  font-size: 1.5rem;
-}
-
-.owner_role {
-  margin-bottom: 1.5rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.owner_text {
-  max-width: 34rem;
-  font-size: 0.9rem;
 }
 
 /* ---------- Gallery ---------- */
@@ -973,13 +876,11 @@ button {
 }
 
 @media (max-width: 768px) {
-  .owner,
   .faq,
   .contact_grid {
     grid-template-columns: 1fr;
   }
 
-  .owner,
   .faq,
   .contact_grid {
     gap: 2rem;
@@ -1018,7 +919,7 @@ button {
     text-align: center;
   }
 
-  .home-break {
+  .categories {
     padding-block: 3rem;
   }
 
