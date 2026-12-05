@@ -35,6 +35,8 @@
 
   --header-height: 81px;
   --strip-height: 44px;
+  /* Hero vertical padding: 4rem on tall screens, shrinks on short ones */
+  --home-pad: clamp(1.25rem, 6vh, 4rem);
   /* One shared page gutter so every section lines up (content max 1200px) */
   --gutter: max(1.5rem, calc((100% - 1200px) / 2));
 }
@@ -194,7 +196,7 @@ button {
 }
 
 .help_card {
-  padding: 1.25rem;
+  padding: 1.5rem 1.25rem;
 }
 
 /* ---------- Header ---------- */
@@ -227,7 +229,7 @@ button {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 4rem;
-  padding: 4rem var(--gutter);
+  padding: var(--home-pad) var(--gutter);
   background: var(--cream);
   color: var(--green);
 }
@@ -239,18 +241,26 @@ button {
 }
 
 .home h1 {
-  margin-bottom: 1.5rem;
-  font-size: clamp(3rem, 6vw, 5.5rem);
+  margin-bottom: clamp(0.75rem, 3vh, 1.5rem);
+  /* Scales with width AND height so it never outgrows a short screen */
+  font-size: clamp(3rem, min(6vw, 8.5vh), 5.5rem);
   line-height: 1.05;
 }
 
 .home_content p {
   max-width: 32rem;
-  margin-bottom: 2rem;
+  margin-bottom: clamp(1rem, 4vh, 2rem);
+  font-size: clamp(0.9rem, 2.2vh, 1rem);
+}
+
+.home_content .home_eyebrow {
+  margin-bottom: clamp(0.75rem, 3.5vh, 2rem);
+  font-size: 0.85rem;
+  line-height: 1.7;
 }
 
 .home_content .home_tagline {
-  margin: 1.5rem 0 0;
+  margin: clamp(0.75rem, 3vh, 1.5rem) 0 0;
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -261,10 +271,19 @@ button {
   gap: 0.75rem;
 }
 
+.home_actions .btn {
+  padding-block: clamp(0.6rem, 1.9vh, 0.9rem);
+}
+
 .home_photo {
   justify-self: end;
   width: 100%;
-  max-width: 480px;
+  /* Width is capped by the space left under the header and info strip,
+     so the photo + caption always fit on short screens (480px on tall ones) */
+  max-width: min(
+    480px,
+    max(240px, calc((100dvh - var(--header-height) - var(--strip-height) - 2 * var(--home-pad) - 3rem) / 1.1))
+  );
 }
 
 .home_photo img {
@@ -565,6 +584,15 @@ button {
 .help_card h3 {
   margin-bottom: 0.6rem;
   font-size: 1.35rem;
+}
+
+.help_card p {
+  margin-bottom: 1rem;
+}
+
+.help_card .help_fact {
+  margin: 0;
+  font-weight: 500;
 }
 
 /* ---------- Gallery ---------- */
@@ -880,7 +908,7 @@ button {
 
 /* ---------- Footer ---------- */
 .footer {
-  padding: 4rem var(--gutter) 2.5rem;
+  padding: 3rem var(--gutter) 2rem;
   background: var(--green);
   color: var(--cream);
   font-family: var(--font-secondary);
@@ -891,54 +919,87 @@ button {
   color: var(--lime);
 }
 
-.footer_top {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 3rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid #4a6454;
+.footer p {
+  margin: 0;
 }
 
 .footer_eyebrow {
-  margin: 0 0 1rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--lime);
 }
 
-.footer_tagline {
-  margin: 0;
-  font-family: var(--font-primary);
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--cream);
-}
-
-.footer_tagline span {
-  color: var(--lime);
-}
-
-.footer_find {
-  padding-left: 2rem;
-  border-left: 1px solid #4a6454;
+/* Thank-you block */
+.footer_thanks {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #4a6454;
 }
 
 .footer_title {
-  margin: 0 0 0.75rem;
+  margin-bottom: 1rem;
   font-family: var(--font-primary);
-  font-size: 1.5rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   color: var(--cream);
 }
 
-.footer_address {
-  margin: 0;
-  line-height: 1.6;
+.footer_hope {
+  margin-bottom: 1rem;
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--lime);
+}
+
+.footer_note {
+  max-width: 44rem;
   opacity: 0.85;
 }
 
+/* Brand + visit info */
+.footer_main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid #4a6454;
+}
+
+.footer_logo {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.footer_logo img {
+  height: 80px;
+  width: auto;
+  /* Turns the logo cream-white so it reads on the dark green background */
+  filter: brightness(0) invert(1);
+}
+
+.footer_slogan {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+/* Right-aligned, lining up with "Made with care in Bukidnon." below */
+.footer_visit {
+  justify-self: end;
+  text-align: right;
+}
+
+.footer_visit .footer_eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.footer_address {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Copyright row */
 .footer_bottom {
   display: flex;
   justify-content: space-between;
@@ -947,20 +1008,13 @@ button {
   padding-top: 1.5rem;
 }
 
-.footer_logo img {
-  display: block;
-  height: 90px;
-  /* Turns the logo cream-white so it reads on the dark green background */
-  filter: brightness(0) invert(1);
+.footer_bottom p {
+  font-size: 0.75rem;
+  opacity: 0.75;
 }
 
-.footer_bottom p {
-  margin: 0;
-  font-size: 0.7rem;
-  line-height: 1.6;
+.footer_bottom p:last-child {
   text-align: right;
-  color: var(--lime);
-  opacity: 0.6;
 }
 
 /* ---------- Responsive (widest to narrowest, so later rules win) ---------- */
@@ -1027,18 +1081,6 @@ button {
   .contact_map {
     min-height: 16rem;
   }
-
-  .footer_top {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .footer_find {
-    padding-left: 0;
-    padding-top: 2rem;
-    border-left: 0;
-    border-top: 1px solid #4a6454;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1093,12 +1135,21 @@ button {
 }
 
 @media (max-width: 480px) {
+  .footer_main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer_visit {
+    justify-self: start;
+    text-align: left;
+  }
+
   .footer_bottom {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .footer_bottom p {
+  .footer_bottom p:last-child {
     text-align: left;
   }
 }
