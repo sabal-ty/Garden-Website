@@ -770,7 +770,7 @@ button {
 
 /* ---------- Footer ---------- */
 .footer {
-  padding: 4rem var(--gutter) 3rem;
+  padding: 4rem var(--gutter) 2.5rem;
   background: var(--green);
   color: var(--cream);
   font-family: var(--font-secondary);
@@ -781,79 +781,74 @@ button {
   color: var(--lime);
 }
 
-.footer_grid {
+.footer_top {
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: 2rem;
-  margin-bottom: 3rem;
+  align-items: center;
+  gap: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid #4a6454;
 }
 
-.footer_name {
-  margin-bottom: 0.5rem;
-  font-family: var(--font-primary);
-  font-size: 2.5rem;
-  line-height: 1.2;
-}
-
-.footer_tagline,
-.footer_title {
-  font-family: var(--font-primary);
-  font-size: 1.1rem;
+.footer_eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
   color: var(--lime);
 }
 
+.footer_tagline {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--cream);
+}
+
+.footer_tagline span {
+  color: var(--lime);
+}
+
+.footer_find {
+  padding-left: 2rem;
+  border-left: 1px solid #4a6454;
+}
+
 .footer_title {
-  margin-bottom: 1rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  color: var(--cream);
 }
 
-.footer li {
-  margin-bottom: 0.9rem;
-}
-
-.footer_facebook {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.footer_social {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: var(--lime);
-  color: var(--green);
-  font-weight: 700;
-}
-
-.footer_box {
-  padding: 1.5rem;
-  border: 1px solid #4a6454;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* Needs the extra .footer so it beats ".footer a:hover" above */
-.footer .btn_light:hover {
-  color: var(--green);
+.footer_address {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.85;
 }
 
 .footer_bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #4a6454;
-  font-size: 0.8rem;
+}
+
+.footer_logo img {
+  display: block;
+  height: 80px;
+  /* Turns the logo cream-white so it reads on the dark green background */
+  filter: brightness(0) invert(1);
 }
 
 .footer_bottom p {
   margin: 0;
-}
-
-.footer_bottom a {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: right;
   color: var(--lime);
 }
 
@@ -902,8 +897,16 @@ button {
     gap: 2rem;
   }
 
-  .footer_grid {
-    grid-template-columns: 1fr 1fr;
+  .footer_top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer_find {
+    padding-left: 0;
+    padding-top: 2rem;
+    border-left: 0;
+    border-top: 1px solid #4a6454;
   }
 }
 
@@ -963,8 +966,13 @@ button {
 }
 
 @media (max-width: 480px) {
-  .footer_grid {
-    grid-template-columns: 1fr;
+  .footer_bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer_bottom p {
+    text-align: left;
   }
 }
 
