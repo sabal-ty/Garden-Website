@@ -220,10 +220,6 @@ button {
   gap: 2rem;
 }
 
-.header_btn {
-  justify-self: end;
-}
-
 /* ---------- Home ---------- */
 .home {
   min-height: calc(100dvh - var(--header-height) - var(--strip-height));
@@ -766,11 +762,102 @@ button {
   text-transform: uppercase;
 }
 
+/* Facebook Page button */
 .contact_link {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-  font-size: 1.6rem;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.55rem 0.6rem 0.55rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 20px rgba(31, 61, 43, 0.12);
+  color: var(--green);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.contact_link_icon,
+.contact_link_arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contact_link_icon {
+  background: var(--green);
+  color: var(--lime);
+}
+
+.contact_link_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.contact_link_title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.contact_link_sub {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.contact_link_arrow {
+  margin-left: 0.5rem;
+  background: var(--lime);
+  color: var(--green);
+  font-size: 1.2rem;
+}
+
+.contact_link:hover,
+.contact_link:focus-visible {
+  transform: translateY(-3px);
+  background: var(--green);
+  box-shadow: 0 14px 28px rgba(31, 61, 43, 0.3);
+  color: var(--cream);
+}
+
+.contact_link:hover .contact_link_icon,
+.contact_link:focus-visible .contact_link_icon {
+  background: var(--lime);
+  color: var(--green);
+}
+
+.contact_link:hover .contact_link_arrow,
+.contact_link:focus-visible .contact_link_arrow {
+  transform: translate(2px, -2px);
+}
+
+.contact_link:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact_link,
+  .contact_link_icon,
+  .contact_link_arrow {
+    transition: none;
+  }
+
+  .contact_link:hover,
+  .contact_link:focus-visible {
+    transform: none;
+  }
 }
 
 .contact_note {
@@ -969,10 +1056,6 @@ button {
   .ul_li {
     gap: 1.1rem;
     font-size: 0.9rem;
-  }
-
-  .header_btn {
-    display: none;
   }
 
   .info_strip {
